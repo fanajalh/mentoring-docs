@@ -380,19 +380,21 @@ use Illuminate\\Support\\Facades\\Schema;
 
 return new class extends Migration
 {
+    // Dijalankan saat php artisan migrate (membuat tabel)
     public function up(): void
     {
         Schema::create('bukus', function (Blueprint $table) {
-            $table->id();
-            $table->string('judul');
-            $table->string('penulis');
-            $table->string('penerbit');
-            $table->year('tahun_terbit');
-            $table->integer('stok')->default(1);
-            $table->timestamps();
+            $table->id();                         // Primary key auto increment
+            $table->string('judul');              // Kolom teks judul buku
+            $table->string('penulis');            // Nama penulis
+            $table->string('penerbit');           // Nama penerbit
+            $table->year('tahun_terbit');         // Tahun terbit (4 digit)
+            $table->integer('stok')->default(1);  // Jumlah stok, default 1
+            $table->timestamps();                 // Otomatis buat created_at & updated_at
         });
     }
 
+    // Dijalankan saat php artisan migrate:rollback (menghapus tabel)
     public function down(): void
     {
         Schema::dropIfExists('bukus');
@@ -465,6 +467,7 @@ class Buku extends Model
 {
     use HasFactory;
 
+    // Daftar kolom yang diizinkan diisi lewat create() / update()
     protected $fillable = [
         'judul',
         'penulis',
@@ -546,17 +549,20 @@ use Illuminate\\Http\\Request;
 
 class BukuController extends Controller
 {
+    // READ: ambil semua data buku terbaru lalu kirim ke view index
     public function index()
     {
         $bukus = Buku::latest()->get();
         return view('buku.index', compact('bukus'));
     }
 
+    // CREATE (Form): tampilkan halaman form tambah buku
     public function create()
     {
         return view('buku.create');
     }
 
+    // CREATE (Proses): validasi input lalu simpan ke database
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -574,11 +580,13 @@ class BukuController extends Controller
             ->with('success', 'Buku berhasil ditambahkan!');
     }
 
+    // UPDATE (Form): tampilkan form edit berisi data buku yang dipilih
     public function edit(Buku $buku)
     {
         return view('buku.edit', compact('buku'));
     }
 
+    // UPDATE (Proses): validasi lalu perbarui data buku di database
     public function update(Request $request, Buku $buku)
     {
         $validated = $request->validate([
@@ -596,6 +604,7 @@ class BukuController extends Controller
             ->with('success', 'Data buku berhasil diperbarui!');
     }
 
+    // DELETE: hapus 1 data buku dari database
     public function destroy(Buku $buku)
     {
         $buku->delete();
@@ -673,7 +682,9 @@ class BukuController extends Controller
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {{-- Judul tab diisi dari @section('title') tiap halaman --}}
     <title>@yield('title', 'Perpustakaan | CRUD Buku')</title>
+    {{-- Bootstrap 5 CDN (tidak perlu npm install / build) --}}
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body class="bg-light">
@@ -686,6 +697,7 @@ class BukuController extends Controller
     </nav>
 
     <main class="container pb-5">
+        {{-- Tampilkan notifikasi hijau jika ada pesan flash 'success' --}}
         @if (session('success'))
             <div class="alert alert-success alert-dismissible fade show" role="alert">
                 {{ session('success') }}
@@ -693,6 +705,7 @@ class BukuController extends Controller
             </div>
         @endif
 
+        {{-- Tempat konten utama tiap halaman anak masuk --}}
         @yield('content')
     </main>
 
@@ -710,7 +723,8 @@ class BukuController extends Controller
         type: "code",
         language: "blade",
         filename: "resources/views/buku/index.blade.php",
-        code: `@extends('layouts.app')
+        code: `{{-- Memakai kerangka layout utama --}}
+@extends('layouts.app')
 
 @section('title', 'Daftar Buku')
 
@@ -737,6 +751,7 @@ class BukuController extends Controller
                 </tr>
             </thead>
             <tbody>
+                {{-- Looping data $bukus dari controller, jika kosong masuk ke @empty --}}
                 @forelse ($bukus as $buku)
                     <tr>
                         <td>{{ $loop->iteration }}</td>
@@ -749,6 +764,7 @@ class BukuController extends Controller
                             <a href="{{ route('buku.edit', $buku) }}" class="btn btn-warning btn-sm">
                                 Edit
                             </a>
+                            {{-- Hapus wajib pakai form POST + @csrf + @method('DELETE') --}}
                             <form action="{{ route('buku.destroy', $buku) }}" method="POST" class="d-inline"
                                   onsubmit="return confirm('Yakin ingin menghapus buku ini?')">
                                 @csrf
@@ -788,14 +804,18 @@ class BukuController extends Controller
 <div class="card shadow-sm">
     <div class="card-header fw-semibold">Tambah Buku Baru</div>
     <div class="card-body">
+        {{-- Form dikirim ke method store() via POST --}}
         <form action="{{ route('buku.store') }}" method="POST">
+            {{-- Token keamanan wajib agar tidak error 419 --}}
             @csrf
 
             <div class="mb-3">
                 <label class="form-label">Judul Buku</label>
+                {{-- old() menjaga teks input tidak hilang saat validasi gagal --}}
                 <input type="text" name="judul" value="{{ old('judul') }}"
                        class="form-control @error('judul') is-invalid @enderror"
                        placeholder="Contoh: Laskar Pelangi">
+                {{-- Menampilkan pesan error validasi khusus kolom judul --}}
                 @error('judul')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
@@ -866,12 +886,14 @@ class BukuController extends Controller
 <div class="card shadow-sm">
     <div class="card-header fw-semibold">Edit Buku: {{ $buku->judul }}</div>
     <div class="card-body">
+        {{-- Form edit dikirim ke method update() dengan method spoofing PUT --}}
         <form action="{{ route('buku.update', $buku) }}" method="POST">
             @csrf
             @method('PUT')
 
             <div class="mb-3">
                 <label class="form-label">Judul Buku</label>
+                {{-- Isi default diambil dari data lama $buku->judul --}}
                 <input type="text" name="judul" value="{{ old('judul', $buku->judul) }}"
                        class="form-control @error('judul') is-invalid @enderror">
                 @error('judul')
@@ -1012,10 +1034,12 @@ Route::options($uri, $callback);`,
 use App\\Http\\Controllers\\BukuController;
 use Illuminate\\Support\\Facades\\Route;
 
+// Saat buka halaman utama (/), langsung arahkan ke /buku
 Route::get('/', function () {
     return redirect()->route('buku.index');
 });
 
+// Daftarkan 7 rute CRUD (index, create, store, show, edit, update, destroy)
 Route::resource('buku', BukuController::class);`,
       },
       {
@@ -1046,6 +1070,40 @@ php artisan serve`,
           "Klik **Edit**, ubah judul atau jumlah stok, lalu klik **Simpan Perubahan**.",
           "Klik **Hapus**, konfirmasi dialog, dan pastikan data terhapus dari tabel & database MySQL.",
         ],
+      },
+      {
+        type: "heading",
+        level: 2,
+        id: "hasil-tampilan-browser",
+        text: "Hasil Tampilan di Browser",
+      },
+      {
+        type: "paragraph",
+        text: "Jika seluruh langkah sudah benar, tampilan aplikasi CRUD Buku Anda akan terlihat seperti urutan berikut:",
+      },
+      {
+        type: "image",
+        src: "/images/crud-buku-kosong.png",
+        alt: "Halaman awal Daftar Buku saat database masih kosong",
+        caption: "1. Tampilan awal /buku saat data masih kosong.",
+      },
+      {
+        type: "image",
+        src: "/images/crud-buku-create.png",
+        alt: "Halaman form Tambah Buku Baru di /buku/create",
+        caption: "2. Form Tambah Buku Baru (/buku/create).",
+      },
+      {
+        type: "image",
+        src: "/images/crud-buku-list.png",
+        alt: "Halaman Daftar Buku setelah data berhasil disimpan dengan notifikasi sukses",
+        caption: "3. Data berhasil disimpan ke MySQL dan tampil di tabel Daftar Buku.",
+      },
+      {
+        type: "image",
+        src: "/images/crud-buku-edit.png",
+        alt: "Halaman Edit Buku di /buku/2/edit",
+        caption: "4. Halaman Edit Buku (/buku/{id}/edit) terisi otomatis dari data lama.",
       },
       {
         type: "callout",

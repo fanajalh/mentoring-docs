@@ -82,13 +82,13 @@ function tokenizeLine(line: string, lang: CodeLanguage): Token[] {
 
   // PHP & Blade highlighter matching the Laravel dark docs palette
   const trimmed = line.trim();
-  if (trimmed.startsWith("//") || trimmed.startsWith("#")) {
+  if (trimmed.startsWith("//") || trimmed.startsWith("#") || trimmed.startsWith("{{--")) {
     return [{ text: line, className: "text-zinc-500 italic" }];
   }
 
   const tokens: Token[] = [];
   const regex =
-    /(\/\/.*$|'[^']*'|"[^"]*"|@[a-zA-Z]+|\{\{|\}\}|\$[a-zA-Z_][a-zA-Z0-9_]*|::[a-zA-Z_][a-zA-Z0-9_]*|->[a-zA-Z_][a-zA-Z0-9_]*|\b(?:Route|Schema|Blueprint|Produk|ProdukController|Controller|Model|Request|HasFactory)\b|\b(?:public|protected|private|function|return|class|extends|use|namespace|new|void|string|int|foreach|endforeach|if|endif|echo)\b|<\/?[a-zA-Z0-9-]+|\?>|<\?php)/g;
+    /(\{\{--.*?--\}\}|\/\/.*$|'[^']*'|"[^"]*"|@[a-zA-Z]+|\{\{|\}\}|\$[a-zA-Z_][a-zA-Z0-9_]*|::[a-zA-Z_][a-zA-Z0-9_]*|->[a-zA-Z_][a-zA-Z0-9_]*|\b(?:Route|Schema|Blueprint|Produk|ProdukController|Buku|BukuController|Controller|Model|Request|HasFactory)\b|\b(?:public|protected|private|function|return|class|extends|use|namespace|new|void|string|int|foreach|endforeach|if|endif|echo)\b|<\/?[a-zA-Z0-9-]+|\?>|<\?php)/g;
 
   let last = 0;
   let match: RegExpExecArray | null;
@@ -99,7 +99,7 @@ function tokenizeLine(line: string, lang: CodeLanguage): Token[] {
     }
     const val = match[0];
 
-    if (val.startsWith("//")) {
+    if (val.startsWith("//") || val.startsWith("{{--")) {
       tokens.push({ text: val, className: "text-zinc-500 italic" });
     } else if (val.startsWith("'") || val.startsWith('"')) {
       tokens.push({ text: val, className: "text-emerald-400/95" });
