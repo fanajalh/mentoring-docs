@@ -1,0 +1,220 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-page: #ffffff;
+  --bg-surface: #f8f8fa;
+  --bg-code: #f4f4f6;
+  --bg-inline-code: #f1f1f4;
+  --border-subtle: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --text-primary: #09090b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+  --scrollbar-thumb: #d4d4d8;
+  --accent: #ff2d20;
+}
+
+.dark {
+  --bg-page: #0a0a0b;
+  --bg-surface: #111113;
+  --bg-code: #0f0f11;
+  --bg-inline-code: #18181c;
+  --border-subtle: #1e1e22;
+  --border-strong: #2c2c32;
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --scrollbar-thumb: #27272a;
+  --accent: #ff2d20;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+html:not(.dark) {
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Sharp thin scrollbar matching Laravel docs */
+.docs-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.docs-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.docs-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: 0;
+}
+
+.docs-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: #3f3f46;
+}
+
+/* Soft matte inline code matching laravel.com/php/docs/routing */
+.inline-code {
+  background-color: var(--bg-inline-code);
+  color: var(--text-primary);
+  border-radius: 0;
+  padding: 0.14rem 0.42rem;
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 0.85em;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+/* Anchor scroll offset for sticky dual header */
+.doc-heading {
+  scroll-margin-top: 7.5rem;
+}
+
+/* ===================================================================== */
+/* Custom Architectural SVG Artwork Animations                           */
+/* ===================================================================== */
+@keyframes art-float-y {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes art-dash-flow {
+  from {
+    stroke-dashoffset: 28;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes art-sun-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes art-breathe {
+  0%, 100% {
+    opacity: 0.78;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes art-cube-wave {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes art-cursor-glide {
+  0%, 100% {
+    transform: translate(0px, 0px);
+  }
+  33% {
+    transform: translate(114px, -52px);
+  }
+  66% {
+    transform: translate(57px, 52px);
+  }
+}
+
+@keyframes art-scanline {
+  0% {
+    transform: translateY(-40px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.45;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(200px);
+    opacity: 0;
+  }
+}
+
+@keyframes art-beacon {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+.anim-float-slow {
+  animation: art-float-y 5s ease-in-out infinite;
+}
+
+.anim-dash-flow {
+  animation: art-dash-flow 1.8s linear infinite;
+}
+
+.anim-sun-float {
+  animation: art-sun-float 6s ease-in-out infinite;
+}
+
+.anim-breathe {
+  animation: art-breathe 5s ease-in-out infinite;
+}
+
+.anim-cube-wave {
+  animation: art-cube-wave 3.6s ease-in-out infinite;
+}
+
+.anim-cursor-glide {
+  animation: art-cursor-glide 6.5s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
+.anim-scanline {
+  animation: art-scanline 4.2s ease-in-out infinite;
+}
+
+.anim-beacon {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: art-beacon 2.4s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-float-slow,
+  .anim-dash-flow,
+  .anim-sun-float,
+  .anim-breathe,
+  .anim-cube-wave,
+  .anim-cursor-glide,
+  .anim-scanline,
+  .anim-beacon {
+    animation: none;
+  }
+}
+
