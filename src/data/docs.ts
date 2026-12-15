@@ -45,7 +45,7 @@ export const NAV_CATEGORIES: NavCategory[] = [
 
 const LARAVEL_DOC_PAGES_RAW: Omit<DocPage, "track">[] = [
   // =========================================================================
-  // STEP 1 — SETUP LARAGON & PHP 8.3
+  // STEP 1: SETUP LARAGON & PHP 8.3
   // =========================================================================
   {
     slug: "instalasi-laragon",
@@ -141,7 +141,7 @@ Composer version 2.8.x`,
   },
 
   // =========================================================================
-  // STEP 2 — KONSEP MVC
+  // STEP 2: KONSEP MVC
   // =========================================================================
   {
     slug: "konsep-mvc",
@@ -183,7 +183,7 @@ Composer version 2.8.x`,
   },
 
   // =========================================================================
-  // STEP 3 — BUAT PROYEK BUKU
+  // STEP 3: BUAT PROYEK BUKU
   // =========================================================================
   {
     slug: "instalasi-laravel",
@@ -256,7 +256,7 @@ cd crud-buku`,
   },
 
   // =========================================================================
-  // STEP 4 — STRUKTUR FOLDER PENTING
+  // STEP 4: STRUKTUR FOLDER PENTING
   // =========================================================================
   {
     slug: "struktur-folder",
@@ -310,7 +310,7 @@ cd crud-buku`,
   },
 
   // =========================================================================
-  // STEP 5 — 1. BUAT DATABASE & MIGRATION
+  // STEP 5: BUAT DATABASE & MIGRATION
   // =========================================================================
   {
     slug: "database-migration",
@@ -413,13 +413,13 @@ return new class extends Migration
       },
       {
         type: "paragraph",
-        text: "Jika semua status `DONE`, cek database `db_buku` — tabel `bukus` sudah siap dipakai. Lanjut ke **Step 6: Buat Model**.",
+        text: "Jika semua status `DONE`, cek database `db_buku`. Tabel `bukus` sudah siap dipakai, lanjut ke **Step 6: Buat Model**.",
       },
     ],
   },
 
   // =========================================================================
-  // STEP 6 — 2. BUAT MODEL (SEBELUM CONTROLLER AGAR ZERO ERROR DI VS CODE)
+  // STEP 6: BUAT MODEL (SEBELUM CONTROLLER AGAR ZERO ERROR DI VS CODE)
   // =========================================================================
   {
     slug: "model-buku",
@@ -484,7 +484,7 @@ class Buku extends Model
   },
 
   // =========================================================================
-  // STEP 7 — 3. BUAT CONTROLLER
+  // STEP 7: BUAT CONTROLLER
   // =========================================================================
   {
     slug: "controllers",
@@ -610,7 +610,7 @@ class BukuController extends Controller
   },
 
   // =========================================================================
-  // STEP 8 — 4. BUAT BLADE (VIEWS CRUD)
+  // STEP 8: BUAT BLADE (VIEWS CRUD)
   // =========================================================================
   {
     slug: "blade-templates",
@@ -673,14 +673,14 @@ class BukuController extends Controller
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Perpustakaan — CRUD Buku')</title>
+    <title>@yield('title', 'Perpustakaan | CRUD Buku')</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body class="bg-light">
     <nav class="navbar navbar-dark bg-dark mb-4">
         <div class="container">
             <a class="navbar-brand fw-semibold" href="{{ route('buku.index') }}">
-                Perpustakaan — Data Buku
+                Perpustakaan Data Buku
             </a>
         </div>
     </nav>
@@ -928,7 +928,7 @@ class BukuController extends Controller
   },
 
   // =========================================================================
-  // STEP 9 — 5. BUAT ROUTING, UJI COBA & TROUBLESHOOTING
+  // STEP 9: BUAT ROUTING, UJI COBA & TROUBLESHOOTING
   // =========================================================================
   {
     slug: "routing",
@@ -1041,7 +1041,7 @@ php artisan serve`,
         type: "list",
         ordered: true,
         items: [
-          "Buka `http://127.0.0.1:8000` — browser otomatis diarahkan ke `/buku`.",
+          "Buka `http://127.0.0.1:8000`, browser akan otomatis diarahkan ke `/buku`.",
           "Klik **+ Tambah Buku**, isi semua kolom, lalu klik **Simpan Buku**.",
           "Klik **Edit**, ubah judul atau jumlah stok, lalu klik **Simpan Perubahan**.",
           "Klik **Hapus**, konfirmasi dialog, dan pastikan data terhapus dari tabel & database MySQL.",
@@ -1057,7 +1057,7 @@ php artisan serve`,
         type: "callout",
         variant: "note",
         title: "Apa Itu CSRF (Cross-Site Request Forgery)?",
-        text: "**CSRF** adalah serangan ketika website lain yang berbahaya diam-diam memicu aksi di aplikasi Anda (misalnya menghapus buku atau mengubah data) menggunakan sesi login yang sedang aktif di browser. Dengan menulis `@csrf` di dalam `<form>`, Laravel menyisipkan **token acak rahasia** yang dicek setiap kali form dikirim — jika token tidak ada atau berasal dari situs luar, Laravel langsung memblokir request dengan error `419 Page Expired`.",
+        text: "**CSRF** adalah serangan ketika website lain yang berbahaya diam-diam memicu aksi di aplikasi Anda (misalnya menghapus buku atau mengubah data) menggunakan sesi login yang sedang aktif di browser. Dengan menulis `@csrf` di dalam `<form>`, Laravel menyisipkan **token acak rahasia** yang dicek setiap kali form dikirim. Jika token tidak ada atau berasal dari situs luar, Laravel langsung memblokir request dengan error `419 Page Expired`.",
       },
       {
         type: "heading",
@@ -1104,7 +1104,7 @@ php artisan serve`,
   },
 
   // =========================================================================
-  // STEP 10 — DOKUMENTASI RESMI & TUTORIAL
+  // STEP 10: DOKUMENTASI RESMI & TUTORIAL
   // =========================================================================
   {
     slug: "tugas-eksplorasi",
@@ -1164,25 +1164,25 @@ php artisan serve`,
         type: "links",
         items: [
           {
-            title: "Petani Kode — Tutorial Laravel 11 Langsung Bisa CRUD",
+            title: "Petani Kode: Tutorial Laravel 11 Langsung Bisa CRUD",
             url: "https://www.petanikode.com/laravel-11/",
             description: "Satu artikel panjang dari 0 sampai CRUD jadi, pas untuk referensi cepat.",
             tag: "Indonesia",
           },
           {
-            title: "SantriKoding — Seri Laravel 12 untuk Pemula",
+            title: "SantriKoding: Seri Laravel 12 untuk Pemula",
             url: "https://santrikoding.com/tutorial-set/tutorial-laravel-12-untuk-pemula",
             description: "Seri bertahap lengkap dengan upload gambar, Bootstrap, dan source code GitHub.",
             tag: "Indonesia",
           },
           {
-            title: "SantriKoding — Seri Laravel 11 untuk Pemula",
+            title: "SantriKoding: Seri Laravel 11 untuk Pemula",
             url: "https://santrikoding.com/tutorial-set/tutorial-laravel-11-untuk-pemula",
             description: "Alternatif seri bertahap khusus untuk pengguna Laravel 11.",
             tag: "Indonesia",
           },
           {
-            title: "Laracasts — Laravel From Scratch (2026 Edition)",
+            title: "Laracasts: Laravel From Scratch (2026 Edition)",
             url: "https://laracasts.com/series/laravel-from-scratch-2026",
             description: "Seri video gratis berbahasa Inggris dengan penjelasan arsitektur terbaik.",
             tag: "Video",
@@ -1281,14 +1281,14 @@ export function docToMarkdown(doc: DocPage): string {
         break;
       case "links":
         block.items.forEach((item) =>
-          lines.push(`- [${item.title}](${item.url}) — ${item.description}`)
+          lines.push(`- [${item.title}](${item.url}): ${item.description}`)
         );
         lines.push("");
         break;
       case "downloads":
         block.items.forEach((dl) =>
           lines.push(
-            `- **[${dl.title} (${dl.version})](${dl.url})** — \`${dl.filename}\` (${dl.size}): ${dl.note}`
+            `- **[${dl.title} (${dl.version})](${dl.url})** (\`${dl.filename}\`, ${dl.size}): ${dl.note}`
           )
         );
         lines.push("");

@@ -852,7 +852,7 @@ export function DocsShell({ doc }: DocsShellProps) {
           </div>
         </main>
 
-        {/* RIGHT SIDEBAR — ON THIS PAGE TOC (Matches laravel.com/php/docs/routing) */}
+        {/* RIGHT SIDEBAR: ON THIS PAGE TOC (Matches laravel.com/php/docs/routing) */}
         <aside className="docs-scroll sticky top-24 hidden h-[calc(100vh-6rem)] overflow-y-auto px-6 pt-9 xl:block">
           {/* Copy as markdown button */}
           <button

@@ -2,7 +2,7 @@ import React from "react";
 import { TrackId } from "@/types/docs";
 
 /**
- * 1. Web Absen — Olive Moss attendance timeline with flowing check-in/out pulse & live node beacon
+ * 1. Web Absen: Olive Moss attendance timeline with flowing check-in/out pulse & live node beacon
  */
 function WebAbsenArtwork() {
   const ruleLines = Array.from({ length: 14 }, (_, i) => 28 + i * 32);
@@ -121,7 +121,7 @@ function WebAbsenArtwork() {
 }
 
 /**
- * 2. WordPress — Electric Cobalt Blue levitating isometric CMS slabs with scanline & blueprint grid
+ * 2. WordPress: Electric Cobalt Blue levitating isometric CMS slabs with scanline & blueprint grid
  */
 function WordPressArtwork() {
   return (
@@ -217,7 +217,7 @@ function WordPressArtwork() {
 }
 
 /**
- * 3. Figma — Deep Matte Obsidian modular component matrix with animated bounding box & cursor
+ * 3. Figma: Deep Matte Obsidian modular component matrix with animated bounding box & cursor
  */
 function FigmaArtwork() {
   const cols = [0, 1, 2, 3, 4];
@@ -338,7 +338,7 @@ function FigmaArtwork() {
 }
 
 /**
- * 4. Laravel — Vermilion Red architectural portal with gently rising luminous sun & breathing light spill
+ * 4. Laravel: Vermilion Red architectural portal with gently rising luminous sun & breathing light spill
  */
 function LaravelArtwork() {
   return (

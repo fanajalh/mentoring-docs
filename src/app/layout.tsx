@@ -16,9 +16,14 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "DevDocs PKL — Laravel, WordPress, Figma & Web Absen",
+  title: "Griyasoft Docs | Materi PKL",
   description:
-    "Portal materi pemaparan step-by-step untuk Laravel, WordPress, Figma, dan tutorial membangun Web Absen.",
+    "Portal materi pemaparan step-by-step Griyasoft untuk Web Absen, WordPress, Figma, dan Laravel.",
+  icons: {
+    icon: "/images/griyasoft-icon.png",
+    shortcut: "/images/griyasoft-icon.png",
+    apple: "/images/griyasoft-icon.png",
+  },
 };
 
 export default function RootLayout({

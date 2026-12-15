@@ -43,7 +43,7 @@ export const EXTRA_DOC_PAGES: DocPage[] = [
   {
     slug: "wp-instalasi",
     track: "wordpress",
-    title: "WordPress — Coming Soon",
+    title: "WordPress (Coming Soon)",
     section: "WordPress",
     summary:
       "Materi pemaparan WordPress sedang dalam tahap penyusunan dan akan segera tersedia di sini.",
@@ -56,7 +56,7 @@ export const EXTRA_DOC_PAGES: DocPage[] = [
   {
     slug: "figma-dasar",
     track: "figma",
-    title: "Figma — Coming Soon",
+    title: "Figma (Coming Soon)",
     section: "Figma",
     summary:
       "Materi pemaparan Figma UI/UX Design sedang dalam tahap penyusunan dan akan segera tersedia di sini.",
@@ -223,9 +223,9 @@ export const EXTRA_DOC_PAGES: DocPage[] = [
         type: "list",
         ordered: true,
         items: [
-          "Masuk ke halaman **Dashboard** — kamera akan **otomatis menyala**.",
+          "Masuk ke halaman **Dashboard**, kamera akan **otomatis menyala**.",
           "Pergi ke bagian **Presensi Hari Ini** di halaman Dashboard.",
-          "Klik tombol presensi — **absen masuk** langsung tercatat ke sistem.",
+          "Klik tombol presensi agar **absen masuk** langsung tercatat ke sistem.",
           "Saat jam pulang tiba, buka kembali **Dashboard** → bagian **Presensi Hari Ini** → klik tombol untuk **absen pulang**.",
           "Pastikan kehadiran sudah tercatat dengan mengecek menu **Riwayat Presensi**.",
         ],

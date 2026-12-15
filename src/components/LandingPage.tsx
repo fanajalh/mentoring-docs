@@ -104,7 +104,7 @@ export function LandingPage() {
             <Link
               href="/"
               className="flex items-center gap-2.5 text-zinc-900 transition hover:opacity-85 dark:text-white"
-              aria-label="Griyasoft — Beranda Materi"
+              aria-label="Griyasoft Beranda Materi"
             >
               <WebAbsenIcon size={28} className="shrink-0" />
             </Link>
@@ -202,7 +202,7 @@ export function LandingPage() {
       )}
 
       {/* ================================================================ */}
-      {/* SINGLE 100VH SECTION — 4-COLUMN STAGGERED EDITORIAL SHOWCASE     */}
+      {/* SINGLE 100VH SECTION: 4-COLUMN STAGGERED EDITORIAL SHOWCASE      */}
       {/* ================================================================ */}
       <main className="flex flex-1 flex-col overflow-y-auto lg:overflow-hidden">
         <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col px-4 pt-6 lg:px-10 lg:pt-8">

@@ -16,10 +16,10 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: PageProps): Metadata {
   const doc = getDocBySlug(params.slug);
   if (!doc) {
-    return { title: "Materi Tidak Ditemukan — Laravel PKL Docs" };
+    return { title: "Materi Tidak Ditemukan | Griyasoft Docs" };
   }
   return {
-    title: `${doc.title} — Laravel PKL Docs`,
+    title: `${doc.title} | Griyasoft Docs`,
     description: doc.summary,
   };
 }
