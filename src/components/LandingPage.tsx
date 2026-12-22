@@ -36,7 +36,7 @@ const SHOWCASE_ORDER: {
     id: "wordpress",
     heightClass: "h-64 lg:h-[63%]",
     shortDesc:
-      "Materi WordPress untuk membangun website company profile dan blog. Segera hadir.",
+      "Panduan membuat website WordPress dari nol: install Laragon, setup tema, plugin, halaman, hingga siap tampil.",
   },
   {
     id: "figma",

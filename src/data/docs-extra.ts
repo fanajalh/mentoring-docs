@@ -1,14 +1,9 @@
 import { DocPage, NavCategory } from "@/types/docs";
+import { WORDPRESS_DOC_PAGES, WORDPRESS_NAV_CATEGORIES } from "./docs-wordpress";
 
 export const EXTRA_NAV_CATEGORIES: NavCategory[] = [
-  // WORDPRESS (COMING SOON)
-  {
-    id: "wp-panduan",
-    track: "wordpress",
-    title: "WordPress",
-    defaultOpen: true,
-    items: [{ slug: "wp-instalasi", title: "Coming Soon" }],
-  },
+  // WORDPRESS
+  ...WORDPRESS_NAV_CATEGORIES,
 
   // FIGMA (COMING SOON)
   {
@@ -38,17 +33,9 @@ export const EXTRA_NAV_CATEGORIES: NavCategory[] = [
 
 export const EXTRA_DOC_PAGES: DocPage[] = [
   // =========================================================================
-  // TRACK: WORDPRESS (COMING SOON)
+  // TRACK: WORDPRESS
   // =========================================================================
-  {
-    slug: "wp-instalasi",
-    track: "wordpress",
-    title: "WordPress (Coming Soon)",
-    section: "WordPress",
-    summary:
-      "Materi pemaparan WordPress sedang dalam tahap penyusunan dan akan segera tersedia di sini.",
-    blocks: [],
-  },
+  ...WORDPRESS_DOC_PAGES,
 
   // =========================================================================
   // TRACK: FIGMA (COMING SOON)

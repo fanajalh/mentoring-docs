@@ -230,7 +230,7 @@ export function DocsShell({ doc }: DocsShellProps) {
       {/* TOP NAVIGATION BAR (Matches Laravel Docs dark topbar)            */}
       {/* ================================================================ */}
       <header className="sticky top-0 z-40 border-b border-zinc-200 bg-white/95 backdrop-blur dark:border-[#1e1e22] dark:bg-[#0a0a0b]/95">
-        <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between px-4 lg:px-6">
+        <div className="flex h-14 w-full items-center justify-between px-4 lg:px-6">
           <div className="flex items-center gap-7">
             {/* Mobile menu button */}
             <button
@@ -307,7 +307,7 @@ export function DocsShell({ doc }: DocsShellProps) {
         {/* SUB-HEADER BAR (Track Context + Version Selector)                */}
         {/* ================================================================ */}
         <div className="border-t border-zinc-200 dark:border-[#1a1a1e]">
-          <div className="mx-auto flex h-10 max-w-[1440px] items-center justify-between px-4 lg:px-6">
+          <div className="flex h-10 w-full items-center justify-between px-4 lg:px-6">
             <div className="flex items-center gap-3.5 text-xs">
               <span className="inline-flex items-center gap-2 font-medium text-zinc-700 dark:text-zinc-200">
                 <TrackIcon
@@ -451,15 +451,15 @@ export function DocsShell({ doc }: DocsShellProps) {
           </div>
         </main>
       ) : (
-      <div className="mx-auto grid max-w-[1440px] grid-cols-1 lg:grid-cols-[264px_minmax(0,1fr)] xl:grid-cols-[264px_minmax(0,1fr)_248px]">
+      <div className="grid w-full grid-cols-1 lg:grid-cols-[264px_minmax(0,1fr)] xl:grid-cols-[264px_minmax(0,1fr)_248px]">
         {/* LEFT SIDEBAR (Sticky, aligned top & left with header) */}
         <aside className="docs-scroll sticky top-24 hidden h-[calc(100vh-6rem)] overflow-y-auto border-r border-zinc-200 px-6 pt-9 lg:block dark:border-[#1e1e22]">
           {renderSidebarContent()}
         </aside>
 
-        {/* CENTER CONTENT COLUMN (Laravel docs comfortable reading measure) */}
-        <main className="min-w-0 px-6 pb-28 pt-9 sm:px-10 lg:px-14">
-          <div className="mx-auto max-w-[680px]">
+        {/* CENTER CONTENT COLUMN */}
+        <main className="min-w-0 px-6 pb-28 pt-9 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-[860px]">
             {/* Section Breadcrumb */}
             <div className="mb-3 flex items-center gap-2 font-mono text-xs font-medium text-[#FF2D20]">
               <span>{doc.section}</span>
