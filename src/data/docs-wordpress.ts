@@ -49,6 +49,38 @@ export const WORDPRESS_DOC_PAGES: DocPage[] = [
       {
         type: "heading",
         level: 2,
+        id: "kenalan-wordpress",
+        text: "Kenalan Dulu dengan WordPress (CMS)",
+      },
+      {
+        type: "paragraph",
+        text: "Sebelum mulai install, kenalan dulu sebentar. **WordPress** adalah sebuah **CMS (Content Management System)** — yaitu sistem siap pakai untuk membuat dan mengelola website lewat dashboard, tanpa perlu menulis semua kode dari nol. WordPress ini berjalan pakai **PHP** dan **MySQL**, dan sering dipakai untuk bikin blog, company profile, sampai toko online.",
+      },
+      {
+        type: "paragraph",
+        text: "Lalu apa bedanya bikin website pakai koding (seperti HTML/CSS atau Laravel) dibanding pakai CMS?",
+      },
+      {
+        type: "list",
+        ordered: false,
+        items: [
+          "**Pakai koding**: kita bangun semuanya dari nol. Waktu bikinnya lebih lama, tapi bebas penuh mengatur desain dan fitur khusus — cocok untuk aplikasi custom seperti sistem absensi atau kasir.",
+          "**Pakai CMS (WordPress)**: kerangka, dashboard admin, tema, dan plugin-nya sudah siap pakai. Jadi prosesnya jauh lebih cepat dan gampang di-edit orang awam — cocok untuk company profile, blog, atau website informasi.",
+        ],
+      },
+      {
+        type: "callout",
+        variant: "tip",
+        title: "Analogi Singkat: Bangun Rumah vs Beli Rumah Jadi",
+        text: "Biar gampang kebayang: bikin web pakai koding itu ibarat bangun rumah dari nol — dari bata sampai atap bikin sendiri, lebih lama tapi bebas banget. Sedangkan pakai **WordPress (CMS)** itu ibarat beli rumah yang bangunannya sudah jadi — kita tinggal ganti cat dan dekorasinya pakai **Tema**, tambah perabot pakai **Plugin**, lalu langsung isi kontennya. Jadi jauh lebih cepat siap pakai!",
+      },
+      {
+        type: "paragraph",
+        text: "Intinya disesuaikan dengan kebutuhan. Karena hari ini target kita bikin **Company Profile & Blog** yang cepat jadi, kita pakai WordPress. Nah, supaya WordPress-nya bisa jalan di laptop, yuk kita mulai install Laragon!",
+      },
+      {
+        type: "heading",
+        level: 2,
         id: "kenapa-laragon",
         text: "Kenapa Pakai Laragon?",
       },
